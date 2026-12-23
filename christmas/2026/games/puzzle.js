@@ -214,15 +214,21 @@ async function makePicture(options, recipient) {
   ctx.font = '104px "Segoe UI Emoji", sans-serif';
   ctx.fillText(gift.emoji, w / 2, 138);
   ctx.fillStyle = '#1b2440';
-  ctx.font = '900 46px "Segoe UI", sans-serif';
-  wrapText(ctx, gift.title, w / 2, 236, w - 200, 52);
+  // Shrink the title until it fits on two lines.
+  for (const size of [46, 40, 35, 30]) {
+    ctx.font = `900 ${size}px "Segoe UI", sans-serif`;
+    if (wrapLines(ctx, gift.title, w - 200).length <= 2 || size === 30) {
+      wrapText(ctx, gift.title, w / 2, 236, w - 200, size * 1.13);
+      break;
+    }
+  }
   ctx.font = 'italic 24px "Segoe UI", sans-serif';
   ctx.fillStyle = colors[1] ?? '#b0408f';
   ctx.fillText(`For ${recipient.name}`, w / 2, ht - 92);
   return cv;
 }
 
-function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+function wrapLines(ctx, text, maxWidth) {
   const lines = [];
   let line = '';
   for (const word of text.split(' ')) {
@@ -231,6 +237,11 @@ function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
     else line = test;
   }
   lines.push(line);
+  return lines;
+}
+
+function wrapText(ctx, text, x, y, maxWidth, lineHeight) {
+  const lines = wrapLines(ctx, text, maxWidth);
   const top = y - ((lines.length - 1) * lineHeight) / 2;
   lines.forEach((l, i) => ctx.fillText(l, x, top + i * lineHeight));
 }

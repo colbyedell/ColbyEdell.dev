@@ -38,15 +38,14 @@ export const recipients = [
       // e.g. image: 'assets/meema.jpg'. Without it, a picture is painted from the gift below.
       image: null,
       colors: ['#3b1d6e', '#b0408f', '#f29e4c'],
-      decor: ['✨', '🎭', '🎶', '🌙', '🍷', '⭐'],
+      decor: ['✨', '🕯️', '🎶', '🌙', '🎻', '⭐'],
     },
-    // TODO(Colby): placeholder until Meema's gift is decided.
     gift: {
-      emoji: '🎭',
-      title: 'A Night Out',
-      tagline: null,
-      details: ['Details to come'],
-      confetti: ['🎭', '✨', '🧩', '💜', '🌙'],
+      emoji: '🕯️',
+      title: 'Fleetwood Mac Candlelight Concert',
+      tagline: 'Pick the date that works for you.',
+      details: ['January 24', 'May 15', 'July 10'],
+      confetti: ['🕯️', '🎶', '🧩', '💜', '✨'],
     },
   },
   {

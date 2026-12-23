@@ -1,0 +1,30 @@
+/* Stitch It */
+.embroider { background: linear-gradient(135deg, #f6d9c6, #eab7a8 60%, #d99a93); color: #40270f; }
+.embroider::before { content: ""; position: absolute; inset: 0; opacity: .5; background-image: radial-gradient(#fff 2px, transparent 3px); background-size: 46px 46px; }
+
+.embroider .hoop { position: absolute; left: 110px; top: 110px; width: 580px; height: 580px; border-radius: 50%; padding: 30px; background: repeating-conic-gradient(#c79556 0 8deg, #b98445 8deg 16deg); box-shadow: inset 0 0 0 5px #8a5a2b, 0 0 0 5px #8a5a2b, 0 22px 40px rgba(80, 30, 20, .4); transition: transform 1s cubic-bezier(.3, 1.4, .5, 1); }
+.embroider .hoop.finished { transform: translateX(240px) scale(1.08) rotate(-3deg); }
+.embroider .clasp { position: absolute; left: 50%; top: -30px; width: 56px; height: 44px; margin-left: -28px; border-radius: 8px; background: linear-gradient(#e0c063, #9c7a1f); border: 3px solid #6f5512; }
+.embroider .fabric { position: relative; width: 520px; height: 520px; border-radius: 50%; overflow: hidden; background-color: #fbf3e2; background-image: linear-gradient(rgba(150, 120, 80, .13) 1px, transparent 1px), linear-gradient(90deg, rgba(150, 120, 80, .13) 1px, transparent 1px); background-size: 6px 6px; box-shadow: inset 0 0 40px rgba(120, 80, 40, .3); }
+.embroider svg { display: block; }
+.embroider svg text { font-family: "Segoe Script", "Brush Script MT", "Snell Roundhand", cursive; font-weight: 700; }
+
+.embroider .needle { position: absolute; left: 30px; top: 30px; width: 0; height: 0; z-index: 5; font-size: 58px; line-height: 0; opacity: 0; transition: opacity .3s; pointer-events: none; }
+.embroider .needle::after { content: ""; }
+.embroider .needle.sewing { opacity: 1; }
+.embroider .needle.sewing { animation: sew .16s linear infinite alternate; }
+@keyframes sew { to { translate: 4px -10px; } }
+
+.embroider .rack { position: absolute; left: 770px; top: 190px; width: 430px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px 20px; padding: 30px 20px; border-radius: 24px; background: rgba(255, 255, 255, .45); border: 3px solid rgba(138, 90, 43, .4); transition: opacity .8s, transform .8s; }
+.embroider .rack.done { opacity: 0; transform: translateX(200px); }
+.embroider .spool { display: flex; flex-direction: column; align-items: center; gap: 10px; border: 0; background: none; cursor: pointer; opacity: .45; pointer-events: none; transition: transform .15s, opacity .3s; }
+.embroider .rack.ready .spool { opacity: 1; pointer-events: auto; animation: spool-bob 1s ease-in-out infinite alternate; }
+.embroider .rack.ready .spool:nth-child(even) { animation-delay: -.5s; }
+.embroider .rack.ready .spool:hover { transform: scale(1.15) rotate(-4deg); }
+@keyframes spool-bob { to { translate: 0 -8px; } }
+.embroider .reel { position: relative; width: 78px; height: 96px; border-radius: 10px; background: repeating-linear-gradient(8deg, var(--thread) 0 5px, color-mix(in srgb, var(--thread), #000 22%) 5px 7px); box-shadow: inset 10px 0 12px rgba(255, 255, 255, .3), inset -10px 0 12px rgba(0, 0, 0, .25); }
+.embroider .reel::before, .embroider .reel::after { content: ""; position: absolute; left: -10px; right: -10px; height: 16px; border-radius: 8px; background: linear-gradient(#e9c98f, #b98445); border: 2px solid #8a5a2b; }
+.embroider .reel::before { top: -12px; }
+.embroider .reel::after { bottom: -12px; }
+.embroider .label { margin-top: 8px; font-size: 21px; font-weight: 800; color: #40270f; }
+.embroider .hint { background: rgba(64, 39, 15, .85); }

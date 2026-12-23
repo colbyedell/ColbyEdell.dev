@@ -1,0 +1,188 @@
+/* Shared look for the hub, the intro, the reveal, and common game UI. */
+* { box-sizing: border-box; margin: 0; }
+
+html, body {
+  height: 100%;
+  overflow: hidden;
+  background: #050a16;
+  color: #fff7e6;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  user-select: none;
+}
+
+/* Fixed 1280×720 canvas, scaled to the window by fitStage() */
+.stage {
+  --accent: #d6403a;
+  --gold: #f4c14f;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1280px;
+  height: 720px;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 20%, #24406f, #0c1730 70%);
+}
+
+.screen { position: absolute; inset: 0; overflow: hidden; animation: screen-in .5s ease both; }
+@keyframes screen-in { from { opacity: 0; transform: scale(1.04); } }
+
+button { font-family: inherit; }
+
+.btn {
+  font-size: 28px;
+  font-weight: 800;
+  padding: 18px 42px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 7px 0 rgba(0, 0, 0, .35);
+  transition: transform .12s, box-shadow .12s;
+}
+.btn:hover { transform: translateY(-2px) scale(1.04); }
+.btn:active { transform: translateY(5px); box-shadow: 0 2px 0 rgba(0, 0, 0, .35); }
+.btn.ghost { background: rgba(255, 255, 255, .14); font-size: 20px; padding: 12px 26px; box-shadow: none; }
+
+/* Instruction banner used by every game */
+.hint {
+  position: absolute;
+  top: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 60;
+  padding: 12px 30px;
+  border-radius: 999px;
+  background: rgba(10, 14, 28, .78);
+  border: 2px solid rgba(255, 255, 255, .25);
+  color: #fff;
+  font-size: 27px;
+  font-weight: 700;
+  white-space: nowrap;
+  text-align: center;
+}
+.hint.pulse { animation: hint-pulse .5s ease; }
+@keyframes hint-pulse { 40% { transform: translateX(-50%) scale(1.1); } }
+
+.float-text {
+  position: absolute;
+  z-index: 80;
+  pointer-events: none;
+  font-size: 30px;
+  font-weight: 900;
+  white-space: nowrap;
+  text-shadow: 0 2px 0 #000, 0 0 12px rgba(0, 0, 0, .6);
+}
+
+.confetti { position: absolute; top: 0; z-index: 90; pointer-events: none; }
+
+.snow { position: absolute; inset: 0; pointer-events: none; }
+.snow i {
+  position: absolute;
+  top: -12px;
+  border-radius: 50%;
+  background: #fff;
+  animation: snow-fall linear infinite;
+}
+@keyframes snow-fall { to { transform: translate(40px, 750px); } }
+
+.shake { animation: shake .4s; }
+@keyframes shake {
+  20% { transform: translate(-8px, 3px); } 40% { transform: translate(8px, -3px); }
+  60% { transform: translate(-6px, 2px); } 80% { transform: translate(5px, -2px); }
+}
+
+/* ── Gift box ─────────────────────────────────────────────── */
+.giftbox { --box: #d6403a; --size: 150px; position: relative; width: var(--size); height: calc(var(--size) * .86); }
+.giftbox .body {
+  position: absolute; inset: 26% 5% 0 5%;
+  background: var(--box);
+  border-radius: 8px;
+  box-shadow: inset -14px 0 0 rgba(0, 0, 0, .16), 0 10px 18px rgba(0, 0, 0, .35);
+}
+.giftbox .lid {
+  position: absolute; left: 0; right: 0; top: 6%; height: 24%;
+  background: var(--box);
+  filter: brightness(1.15);
+  border-radius: 8px;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, .22);
+}
+.giftbox .body::after, .giftbox .lid::after {
+  content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 17%;
+  transform: translateX(-50%);
+  background: var(--gold, #f4c14f);
+}
+.giftbox .bow {
+  position: absolute; left: 50%; bottom: 62%;
+  transform: translateX(-50%);
+  font-size: calc(var(--size) * .36);
+  line-height: 1;
+  z-index: 1;
+}
+
+/* ── Hub (index.html) ─────────────────────────────────────── */
+.hub h1 { position: absolute; top: 34px; width: 100%; text-align: center; font-size: 64px; font-weight: 900; letter-spacing: 1px; text-shadow: 0 4px 0 rgba(0, 0, 0, .3); }
+.hub .sub { position: absolute; top: 122px; width: 100%; text-align: center; font-size: 28px; opacity: .85; }
+.hub .ground { position: absolute; left: -10%; right: -10%; bottom: -150px; height: 330px; border-radius: 50%; background: linear-gradient(#fff, #cfe1f5); }
+.hub .tree { position: absolute; left: 50%; top: 150px; transform: translateX(-50%); font-size: 330px; line-height: 1; filter: drop-shadow(0 12px 20px rgba(0, 0, 0, .4)); animation: tree-glow 2.4s ease-in-out infinite alternate; }
+@keyframes tree-glow { to { filter: drop-shadow(0 0 34px rgba(255, 220, 120, .65)); } }
+.hub .gifts { position: absolute; left: 0; right: 0; bottom: 54px; display: flex; justify-content: center; gap: 110px; }
+.hub .gifts a:nth-child(2) { margin-right: 190px; } /* leave room for the tree trunk */
+.hub .gift { display: flex; flex-direction: column; align-items: center; gap: 12px; text-decoration: none; color: #1b2440; transition: transform .2s; }
+.hub .gift:hover { transform: translateY(-10px) rotate(-3deg) scale(1.07); }
+.hub .gift .tag { background: #fff7e6; padding: 6px 22px; border-radius: 999px; font-size: 26px; font-weight: 800; box-shadow: 0 4px 0 rgba(0, 0, 0, .2); }
+.hub .gift.opened .giftbox { opacity: .55; }
+.hub .gift.opened .tag::after { content: " ✓"; color: #1f8a5b; }
+.hub .reset { position: absolute; right: 14px; bottom: 10px; z-index: 5; background: none; border: 0; color: #5b6b8a; font-size: 14px; cursor: pointer; }
+
+/* ── Intro (before a game) ────────────────────────────────── */
+.intro { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; text-align: center; }
+.intro .giftbox { animation: bob 1.6s ease-in-out infinite alternate; }
+@keyframes bob { to { transform: translateY(-14px) rotate(3deg); } }
+.intro h1 { font-size: 66px; font-weight: 900; }
+.intro h1 b { color: var(--gold); }
+.intro .prove { font-size: 30px; opacity: .9; }
+.intro .card { margin-top: 6px; padding: 20px 40px; max-width: 900px; border-radius: 22px; background: rgba(255, 255, 255, .1); border: 2px solid rgba(255, 255, 255, .2); }
+.intro .card h2 { font-size: 34px; color: var(--gold); margin-bottom: 6px; }
+.intro .card p { font-size: 26px; line-height: 1.35; }
+.back-link { position: absolute; left: 18px; top: 14px; z-index: 70; color: rgba(255, 255, 255, .55); text-decoration: none; font-size: 18px; }
+.back-link:hover { color: #fff; }
+
+/* ── Reveal (after a game) ────────────────────────────────── */
+.reveal { background: radial-gradient(circle at 50% 55%, #2c4a86, #0a1226 75%); }
+.reveal .rays {
+  position: absolute; left: 50%; top: 50%; width: 1800px; height: 1800px; margin: -900px;
+  background: repeating-conic-gradient(rgba(255, 225, 140, .13) 0 10deg, transparent 10deg 20deg);
+  animation: spin 40s linear infinite; opacity: 0; transition: opacity 1s;
+}
+.reveal.open .rays { opacity: 1; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.reveal .giftbox { position: absolute; left: 50%; top: 300px; margin-left: -130px; animation: box-drop .8s cubic-bezier(.3, 1.5, .6, 1) both; }
+@keyframes box-drop { from { transform: translateY(-700px) rotate(-20deg); } }
+.reveal .giftbox.rattle { animation: rattle .12s linear infinite; }
+@keyframes rattle { 25% { transform: rotate(-4deg) translateX(-4px); } 75% { transform: rotate(4deg) translateX(4px); } }
+.reveal .giftbox .lid { transition: transform .8s cubic-bezier(.2, .8, .3, 1), opacity .8s; }
+.reveal.open .giftbox .lid { transform: translate(260px, -420px) rotate(70deg); opacity: 0; }
+.reveal.open .giftbox { animation: none; transition: transform .8s .1s, opacity .8s .1s; transform: translateY(330px) scale(.7); opacity: 0; }
+
+.reveal .gift-card {
+  z-index: 95; /* above the confetti so the gift stays readable */
+  position: absolute; left: 50%; top: 50%; width: 860px;
+  transform: translate(-50%, -50%) scale(0);
+  padding: 30px 50px 34px;
+  border-radius: 30px;
+  background: #fff7e6; color: #1b2440; text-align: center;
+  box-shadow: 0 0 0 8px var(--accent), 0 0 0 14px var(--gold), 0 30px 70px rgba(0, 0, 0, .55);
+  transition: transform .7s .25s cubic-bezier(.3, 1.5, .5, 1);
+}
+.reveal.open .gift-card { transform: translate(-50%, -52%) scale(1); }
+.gift-card .emoji { font-size: 120px; line-height: 1.1; animation: bob 1.4s ease-in-out infinite alternate; }
+.gift-card .merry { font-size: 26px; font-weight: 700; color: var(--accent); letter-spacing: 3px; text-transform: uppercase; }
+.gift-card h1 { font-size: 60px; font-weight: 900; line-height: 1.1; margin: 6px 0; }
+.gift-card .tagline { font-size: 27px; font-style: italic; opacity: .8; }
+.gift-card ul { list-style: none; padding: 0; margin: 18px 0 14px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.gift-card li { background: #1b2440; color: #fff7e6; padding: 9px 22px; border-radius: 999px; font-size: 23px; font-weight: 700; }
+.gift-card .from { font-size: 24px; opacity: .75; }
+.reveal .actions { position: absolute; bottom: 16px; width: 100%; display: flex; justify-content: center; gap: 16px; opacity: 0; transition: opacity .6s 2.5s; }
+.reveal.open .actions { opacity: 1; }

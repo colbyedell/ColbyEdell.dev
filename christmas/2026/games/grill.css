@@ -63,5 +63,5 @@
 .strip .car { position: absolute; right: 70px; bottom: 96px; font-size: 170px; line-height: 1; z-index: 3; animation: idle .09s linear infinite alternate; }
 @keyframes idle { to { translate: 0 -3px; } }
 .strip .car.launch { transition: transform 1s cubic-bezier(.6, 0, .9, .4); transform: translateX(-1700px); }
-.strip .puff { position: absolute; bottom: 110px; font-size: 80px; z-index: 2; transform: scaleX(-1); animation: puff-out 1.2s ease-out both; }
-@keyframes puff-out { from { opacity: 0; scale: .3; } 30% { opacity: 1; } to { opacity: 0; scale: 2; translate: 60px -60px; } }
+.strip .puff { position: absolute; width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; z-index: 2; background: radial-gradient(circle, #fff, #d2d2d2 60%, rgba(210, 210, 210, 0) 72%); animation: puff-out .9s ease-out both; }
+@keyframes puff-out { from { opacity: .9; scale: .4; } to { opacity: 0; scale: 2.6; translate: 20px -50px; } }

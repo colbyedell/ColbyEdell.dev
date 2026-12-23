@@ -166,9 +166,17 @@ async function dragStrip(root) {
   caption.textContent = 'Go!';
   car.classList.add('launch');
   root.classList.add('shake');
-  for (let i = 0; i < 8; i++) {
-    strip.append(h('span', { class: 'puff', text: '💨', style: { right: `${60 + i * 40}px`, animationDelay: `${i * 0.04}s` } }));
-  }
-  await wait(1600);
+  // Tire smoke: drop a puff at the car's rear wheel every few frames while it's on screen.
+  const smoking = setInterval(() => {
+    const s = strip.getBoundingClientRect();
+    const c = car.getBoundingClientRect();
+    const k = s.width / 1280; // undo the stage scaling
+    const puff = h('i', { class: 'puff', style: { left: `${(c.right - s.left) / k - 45}px`, top: `${(c.bottom - s.top) / k - 22}px` } });
+    puff.addEventListener('animationend', () => puff.remove());
+    strip.append(puff);
+  }, 35);
+  await wait(1100);
+  clearInterval(smoking);
+  await wait(500);
   smoke.remove();
 }

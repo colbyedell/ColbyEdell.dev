@@ -31,7 +31,7 @@ export const recipients = [
   },
   {
     id: 'grandma',
-    name: 'Grandma',
+    name: 'Meema',
     color: '#8e5bd0',
     game: 'puzzle',
     gameOptions: {
@@ -41,7 +41,7 @@ export const recipients = [
       colors: ['#3b1d6e', '#b0408f', '#f29e4c'],
       decor: ['✨', '🎭', '🎶', '🌙', '🍷', '⭐'],
     },
-    // TODO(Colby): placeholder until Grandma's gift is decided.
+    // TODO(Colby): placeholder until Meema's gift is decided.
     gift: {
       emoji: '🎭',
       title: 'A Special Night Out',

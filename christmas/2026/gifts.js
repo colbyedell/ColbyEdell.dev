@@ -13,8 +13,8 @@ export const FROM = 'Colby';
 
 export const recipients = [
   {
-    id: 'grandpa',
-    name: 'Grandpa',
+    id: 'grampa',
+    name: 'Grampa',
     color: '#d9482b',
     game: 'grill',
     gift: {
@@ -30,13 +30,13 @@ export const recipients = [
     },
   },
   {
-    id: 'grandma',
+    id: 'meema',
     name: 'Meema',
     color: '#8e5bd0',
     game: 'puzzle',
     gameOptions: {
       // Optional: a photo to use as the puzzle picture (path relative to play.html),
-      // e.g. image: 'assets/grandma.jpg'. Without it, a picture is painted from the gift below.
+      // e.g. image: 'assets/meema.jpg'. Without it, a picture is painted from the gift below.
       image: null,
       colors: ['#3b1d6e', '#b0408f', '#f29e4c'],
       decor: ['✨', '🎭', '🎶', '🌙', '🍷', '⭐'],

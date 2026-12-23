@@ -1,7 +1,7 @@
 // Runs one recipient's flow:  intro → their mini-game → gift reveal.
 //
-//   play.html?who=grandpa          normal
-//   play.html?who=grandpa&skip=1   jump straight to the reveal (for testing)
+//   play.html?who=grampa          normal
+//   play.html?who=grampa&skip=1   jump straight to the reveal (for testing)
 //
 // A game is a module in ../games/<name>.js (with optional <name>.css) that exports:
 //   meta  = { title, howTo }

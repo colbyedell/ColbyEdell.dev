@@ -55,16 +55,15 @@ export const recipients = [
     color: '#1f8a5b',
     game: 'embroider',
     gameOptions: {
-      motif: 'dinner',            // see MOTIFS in games/embroider.js
-      lines: ['Dinner', 'Out'], // the words that get embroidered (keep them short)
+      motif: 'star',              // see MOTIFS in games/embroider.js
+      lines: ['Michelin Star', 'Dinner'], // the words that get embroidered (keep them short)
     },
-    // TODO(Colby): placeholder until Mom's gift is decided.
     gift: {
       emoji: '🍽️',
-      title: 'Dinner Out',
-      tagline: null,
-      details: ['Details to come'],
-      confetti: ['🍽️', '🧵', '🥂', '🪡', '💚'],
+      title: 'A Michelin Star Dinner',
+      tagline: 'At the restaurant of your choice.',
+      details: [],
+      confetti: ['⭐', '🍽️', '🧵', '🥂', '🪡'],
     },
   },
   {

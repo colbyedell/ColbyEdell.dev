@@ -63,8 +63,8 @@ export async function play(root, { recipient }) {
       const item = {
         el, badge, fill, food,
         state: 'side1',            // side1 → flip → side2 → done → (plated)
-        t: -0.5 - order[i] * 0.7,  // staggered starts
-        dur: rand(3.2, 4.6),
+        t: -0.5 - order[i] * 1.6,  // staggered starts, so they come ready one at a time
+        dur: rand(4.5, 5.5),
         waiting: 0,
       };
       el.addEventListener('click', () => onClick(item));
@@ -82,7 +82,7 @@ export async function play(root, { recipient }) {
         floatText(root, x, 350, 'Not yet', '#ffe9a8');
       } else if (item.state === 'flip') {
         sfx.sizzle();
-        Object.assign(item, { state: 'side2', t: 0, waiting: 0, dur: rand(2.6, 3.6) });
+        Object.assign(item, { state: 'side2', t: 0, waiting: 0, dur: rand(4, 5) });
         item.badge.textContent = '';
         item.el.className = 'food flipped';
       } else if (item.state === 'done') {
@@ -111,7 +111,7 @@ export async function play(root, { recipient }) {
           }
         } else if (item.state === 'flip' || item.state === 'done') {
           item.waiting += 0.1;
-          if (item.waiting > 6 && !item.crispy) {
+          if (item.waiting > 15 && !item.crispy) {
             item.crispy = true;
             item.el.classList.add('crispy');
           }

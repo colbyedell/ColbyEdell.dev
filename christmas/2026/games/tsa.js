@@ -1,6 +1,7 @@
-// Checkpoint Charlie — spot the item that shouldn't fly in three X-rayed bags,
-// then deal with one very unruly passenger. Wrong clicks cost nothing.
-// Outro: the officer facepalms. He needs a break (→ massage voucher).
+// Security Checkpoint: spot the item that isn't allowed in three X-rayed bags,
+// then check one last passenger's passport. Wrong clicks cost nothing.
+// Outro: told to put the passport face down, the passenger puts their own face on the scanner.
+// The officer facepalms.
 import { h, wait, shuffle } from '../core/dom.js';
 import { sfx, floatText } from '../core/fx.js';
 
@@ -17,13 +18,6 @@ const BAGS = [
 
 // Where the five items sit inside the bag outline (px within the 480×270 bag).
 const SLOTS = [[40, 40], [190, 28], [340, 46], [100, 150], [270, 152]];
-
-const SANTA_LINES = [
-  { santa: 'Ho ho ho! Me and my nine reindeer are flying today.', reply: 'ID, please.' },
-  { santa: 'Here you go.', card: true, reply: 'Sir, this is a Christmas card.' },
-  { santa: 'And I\'m not taking my boots off.', reply: 'Sir, please step aside.' },
-  { santa: 'Do you know who I am? You\'re on the naughty list!', angry: true },
-];
 
 export async function play(root, { recipient, options }) {
   root.classList.add('tsa');
@@ -64,36 +58,41 @@ export async function play(root, { recipient, options }) {
   await wait(700);
 
   const bubble = h('div', { class: 'bubble' });
-  const santa = h('div', { class: 'santa', text: '🎅' });
+  const passenger = h('div', { class: 'passenger', text: options.passenger ?? '🧑' });
+  const passport = h('div', { class: 'passport', text: 'PASSPORT' });
+  const scanner = h('div', { class: 'scanner' });
   const replies = h('div', { class: 'replies' });
-  root.append(santa, bubble, replies);
+  root.append(scanner, passenger, passport, bubble, replies);
   await wait(900);
 
-  for (const line of SANTA_LINES) {
-    bubble.replaceChildren(h('p', { text: line.santa }));
-    if (line.card) {
-      bubble.append(h('div', { class: 'id-card' },
-        h('span', { class: 'photo', text: '🎅' }),
-        h('span', { text: 'NAME: S. Claus\nADDRESS: North Pole' })));
-    }
+  const say = (text) => {
+    bubble.replaceChildren(h('p', { text }));
     bubble.classList.remove('pop');
     void bubble.offsetWidth;
     bubble.classList.add('pop');
     sfx.pop();
-    if (line.angry) { santa.classList.add('angry'); break; }
-    await new Promise((resolve) => {
-      replies.replaceChildren(h('button', { class: 'btn', text: line.reply, onclick: resolve }));
-    });
-    sfx.click();
-    replies.replaceChildren();
-    await wait(250);
-  }
+  };
+
+  say('Hi. Here\'s my passport.');
+  await new Promise((resolve) => {
+    replies.replaceChildren(h('button', { class: 'btn', text: 'Place your passport face down on the scanner.', onclick: resolve }));
+  });
+  sfx.click();
+  replies.remove();
+  await wait(300);
+  say('Face down. Okay.');
+  await wait(1700);
+
+  // The passenger leans over and puts their own face on the scanner.
+  bubble.remove();
+  passenger.classList.add('lean');
+  passport.classList.add('up'); // still holding the passport in the air
+  await wait(1100);
+  scanner.classList.add('error');
+  sfx.bad();
+  await wait(1900);
 
   // ── 3. Outro: facepalm ──
-  sfx.bad();
-  root.classList.add('alarm');
-  await wait(1900);
-  bubble.remove();
   officerFace.textContent = options.facepalm ?? '🤦‍♂️';
   officer.classList.add('facepalm');
   sfx.whoosh();

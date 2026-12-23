@@ -11,7 +11,10 @@
 .grill .lid { position: absolute; left: 228px; top: 300px; width: 824px; height: 236px; z-index: 20; border-radius: 130px 130px 16px 16px; background: linear-gradient(160deg, #5a5a5a, #1d1d1d 60%); box-shadow: inset 0 8px 0 rgba(255, 255, 255, .15), 0 10px 20px rgba(0, 0, 0, .4); transition: transform .9s cubic-bezier(.3, 1.5, .5, 1); }
 .grill .lid.open { transform: translateY(-222px) scaleY(.72); }
 .grill .lid-handle { position: absolute; left: 50%; bottom: 46px; width: 260px; height: 26px; margin-left: -130px; border-radius: 13px; background: #c9a66b; box-shadow: 0 5px 0 rgba(0, 0, 0, .4); }
-.grill .lid-gauge { position: absolute; left: 50%; top: 40px; transform: translateX(-50%); font-size: 54px; }
+/* The lid is squashed vertically when open, so the round gauge is stretched back to stay a circle. */
+.grill .lid-gauge { position: absolute; left: 50%; top: 36px; width: 64px; height: 64px; margin-left: -32px; border-radius: 50%; background: #f1f1f1; border: 5px solid #9a9a9a; transition: transform .9s cubic-bezier(.3, 1.5, .5, 1); }
+.grill .lid-gauge::after { content: ""; position: absolute; left: 50%; bottom: 50%; width: 4px; height: 22px; margin-left: -2px; border-radius: 2px; background: #c0392b; transform-origin: bottom; transform: rotate(40deg); }
+.grill .lid.open .lid-gauge { transform: scaleY(1.389); }
 
 .grill .rope { position: absolute; left: 1150px; top: 0; width: 8px; height: 235px; z-index: 30; background: repeating-linear-gradient(#d2b17a 0 8px, #a8844d 8px 13px); transition: height .25s ease-in; }
 .grill .rope.pulled { height: 380px; }
@@ -19,7 +22,6 @@
 .grill .rope-handle { position: absolute; left: -46px; bottom: -96px; width: 100px; height: 100px; border-radius: 50%; border: 6px solid #6c4424; background: radial-gradient(circle at 35% 30%, #e7c58c, #b98a4e); color: #40270f; font-size: 24px; font-weight: 900; cursor: pointer; box-shadow: 0 6px 0 rgba(0, 0, 0, .35); animation: pull-me .7s ease-in-out infinite alternate; }
 .grill .rope-handle:disabled { animation: none; cursor: default; opacity: .8; }
 @keyframes pull-me { to { transform: translateY(12px) scale(1.08); box-shadow: 0 0 0 10px rgba(255, 240, 150, .5); } }
-.grill .sign { position: absolute; right: 18px; top: 400px; width: 200px; padding: 12px; transform: rotate(4deg); background: #f3e3bd; color: #40270f; border: 4px solid #6c4424; border-radius: 6px; font-size: 20px; font-weight: 800; text-align: center; font-family: "Comic Sans MS", "Segoe Print", cursive; }
 
 /* Food on the grate */
 .grill .food { position: absolute; top: 352px; width: 120px; height: 130px; z-index: 10; border: 0; background: none; cursor: pointer; }

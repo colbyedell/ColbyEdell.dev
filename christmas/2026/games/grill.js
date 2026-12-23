@@ -1,12 +1,12 @@
 // Grill Master — pull the rope to open the lid, flip each item, plate it.
-// Nothing can be failed: leave something too long and it just gets "extra crispy".
+// Nothing can be failed: leave something too long and it just gets a little burnt.
 // Outro: the smoke clears onto a drag strip, the "Christmas tree" counts down, a car launches.
 import { h, wait, rand, shuffle } from '../core/dom.js';
 import { sfx, confetti, floatText } from '../core/fx.js';
 
 export const meta = {
-  title: '🔥 Grill Master',
-  howTo: 'Pull the rope to open the grill. Click each one when it says FLIP, then again when it says DONE.',
+  title: 'Grill',
+  howTo: 'Pull the rope to open the grill. Click each item when it says FLIP, then again when it says DONE.',
 };
 
 const FOODS = ['🥩', '🌭', '🍗', '🍖', '🍔'];
@@ -14,8 +14,8 @@ const SLOT_X = [290, 440, 590, 740, 890]; // left edge of each food on the grate
 
 export async function play(root, { recipient }) {
   root.classList.add('grill');
-  const hint = h('div', { class: 'hint', text: 'Pull the rope to open the grill! 👉' });
-  const lid = h('div', { class: 'lid' }, h('div', { class: 'lid-handle' }), h('div', { class: 'lid-gauge', text: '🌡️' }));
+  const hint = h('div', { class: 'hint', text: 'Pull the rope to open the grill.' });
+  const lid = h('div', { class: 'lid' }, h('div', { class: 'lid-handle' }), h('div', { class: 'lid-gauge' }));
   const handle = h('button', { class: 'rope-handle', text: 'PULL' });
   const rope = h('div', { class: 'rope' }, handle);
   const platter = h('div', { class: 'platter' });
@@ -27,7 +27,6 @@ export async function play(root, { recipient }) {
     h('div', { class: 'bed' }),
     lid,
     rope,
-    h('div', { class: 'sign', text: `${recipient.name}'s Patented Lid-Lifter™` }),
     platter,
   );
 
@@ -49,7 +48,7 @@ export async function play(root, { recipient }) {
   rope.classList.remove('pulled');
   rope.classList.add('used');
   sfx.sizzle();
-  say('Click each one when it says FLIP!');
+  say('Click each one when it says FLIP.');
 
   // ── 2. The cooking ──
   await new Promise((allPlated) => {
@@ -80,22 +79,21 @@ export async function play(root, { recipient }) {
         item.el.classList.remove('shake');
         void item.el.offsetWidth;
         item.el.classList.add('shake');
-        floatText(root, x, 350, 'Not yet…', '#ffe9a8');
+        floatText(root, x, 350, 'Not yet', '#ffe9a8');
       } else if (item.state === 'flip') {
         sfx.sizzle();
         Object.assign(item, { state: 'side2', t: 0, waiting: 0, dur: rand(2.6, 3.6) });
         item.badge.textContent = '';
         item.el.className = 'food flipped';
-        floatText(root, x, 350, 'Tssss!', '#fff');
       } else if (item.state === 'done') {
         item.state = 'plated';
         sfx.good();
         item.el.remove();
         platter.append(h('span', { class: 'plated', text: item.food }));
-        floatText(root, x, 350, item.crispy ? 'Extra crispy! 😅' : 'Perfect! 👌', '#b8ff9f');
+        floatText(root, x, 350, item.crispy ? 'A little burnt' : 'Nice', '#b8ff9f');
         plated++;
         if (plated === FOODS.length) { clearInterval(timer); allPlated(); }
-        else if (plated === 1) say('Now plate them when they say DONE!');
+        else if (plated === 1) say('Click again when it says DONE.');
       }
     }
 
@@ -116,7 +114,6 @@ export async function play(root, { recipient }) {
           if (item.waiting > 6 && !item.crispy) {
             item.crispy = true;
             item.el.classList.add('crispy');
-            floatText(root, item.el.offsetLeft + 60, 350, '🔥🔥🔥', '#fff');
           }
         }
       }
@@ -124,8 +121,8 @@ export async function play(root, { recipient }) {
   });
 
   // ── 3. Outro: order up → smoke → drag strip ──
-  say(`Order up! ${recipient.name}'s still got it. 🔥`);
-  confetti(root, ['🥩', '🔥', '🍔', '👨‍🍳'], 40);
+  say('All done!');
+  confetti(root, ['🥩', '🌭', '🍔', '🍗'], 30);
   await wait(2200);
   await dragStrip(root);
 }
@@ -145,9 +142,9 @@ async function dragStrip(root) {
   // …and clears on a drag strip.
   const lights = ['amber', 'amber', 'amber', 'green'].map((c) => h('i', { class: c }));
   const car = h('div', { class: 'car', text: '🏎️' });
-  const caption = h('div', { class: 'hint', text: 'Speaking of Christmas trees…' });
+  const caption = h('div', { class: 'hint', text: 'Get ready…' });
   const strip = h('div', { class: 'strip' },
-    h('div', { class: 'stands', text: '🎉🙌🎉🙌🎉🙌🎉🙌🎉🙌🎉🙌🎉🙌🎉🙌' }),
+    h('div', { class: 'stands' }),
     h('div', { class: 'road' }),
     h('div', { class: 'tree-pole' }, lights),
     car,
@@ -166,7 +163,7 @@ async function dragStrip(root) {
   lights[3].classList.add('on');
   sfx.beep(1040, 0.6);
   sfx.whoosh();
-  caption.textContent = 'GO GO GO! 🏁';
+  caption.textContent = 'Go!';
   car.classList.add('launch');
   root.classList.add('shake');
   for (let i = 0; i < 8; i++) {

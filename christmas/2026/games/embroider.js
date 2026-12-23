@@ -4,8 +4,8 @@ import { h, s, wait, tween, clamp } from '../core/dom.js';
 import { sfx, confetti } from '../core/fx.js';
 
 export const meta = {
-  title: '🧵 Stitch It',
-  howTo: 'Pick a thread colour and watch it stitch. Three threads finish the design!',
+  title: 'Embroidery',
+  howTo: 'Pick a thread color and it stitches part of the design. Three threads finish it.',
 };
 
 const THREADS = [
@@ -40,9 +40,9 @@ export const MOTIFS = {
 };
 
 const STEPS = [
-  { key: 'border', ask: 'Thread 1 of 3 — pick a colour for the border' },
-  { key: 'motif', ask: 'Thread 2 of 3 — pick a colour for the picture' },
-  { key: 'words', ask: 'Thread 3 of 3 — pick a colour for the words' },
+  { key: 'border', ask: 'Thread 1 of 3: pick a color for the border' },
+  { key: 'motif', ask: 'Thread 2 of 3: pick a color for the picture' },
+  { key: 'words', ask: 'Thread 3 of 3: pick a color for the words' },
 ];
 
 export async function play(root, { options }) {
@@ -74,7 +74,7 @@ export async function play(root, { options }) {
   }
 
   // Outro
-  hint.textContent = 'Stitched with love 💕';
+  hint.textContent = 'Done!';
   hoop.classList.add('finished');
   rack.classList.add('done');
   sfx.fanfare();

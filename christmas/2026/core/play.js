@@ -36,7 +36,7 @@ function loadCss(href) {
 async function main() {
   if (!recipient) return location.replace('./');
 
-  document.title = `A gift for ${recipient.name} 🎁`;
+  document.title = `A gift for ${recipient.name}`;
   stage.style.setProperty('--accent', recipient.color);
 
   const [game] = await Promise.all([
@@ -61,9 +61,9 @@ function intro(meta) {
       h('a', { class: 'back-link', href: './', text: '← back to the tree' }),
       giftbox(recipient.color, 170),
       h('h1', {}, 'A gift for ', h('b', { text: recipient.name }), '!'),
-      h('div', { class: 'prove', text: 'But first… prove it\'s really you.' }),
+      h('div', { class: 'prove', text: 'First, prove it\'s you.' }),
       h('div', { class: 'card' }, h('h2', { text: meta.title }), h('p', { text: meta.howTo })),
-      h('button', { class: 'btn', text: 'I\'m ready!', onclick: () => { sfx.good(); resolve(); } }),
+      h('button', { class: 'btn', text: 'Start', onclick: () => { sfx.good(); resolve(); } }),
     );
   });
 }

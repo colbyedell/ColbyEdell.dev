@@ -5,29 +5,29 @@ import { h, wait, shuffle } from '../core/dom.js';
 import { sfx, floatText } from '../core/fx.js';
 
 export const meta = {
-  title: '🛂 Security Checkpoint',
-  howTo: 'Three bags are coming through the X-ray. Click the item that should NOT be flying. Then… good luck with the last passenger.',
+  title: 'Security Checkpoint',
+  howTo: 'Three bags are coming through the X-ray. In each one, click the item that isn\'t allowed. Then check the last passenger.',
 };
 
 const BAGS = [
-  { ok: ['👕', '🧦', '📚', '🪥'], bad: '🧴', quip: '"Travel size." Sir, that is a GALLON of shampoo.' },
-  { ok: ['👟', '🎧', '💻', '🕶️'], bad: '🔮', quip: 'A snow globe. 3.4 ounces of liquid, max. Every. Single. Year.' },
-  { ok: ['🎁', '🧣', '📷', '🧤'], bad: '🦌', quip: 'That… is a live reindeer. In a carry-on.' },
+  { ok: ['👕', '🧦', '📚', '🪥'], bad: '🧴', quip: 'Shampoo. Way over 3.4 ounces.' },
+  { ok: ['👟', '🎧', '💻', '🕶️'], bad: '🔮', quip: 'A snow globe. Too much liquid.' },
+  { ok: ['🎁', '🧣', '📷', '🧤'], bad: '🦌', quip: 'That is a reindeer.' },
 ];
 
 // Where the five items sit inside the bag outline (px within the 480×270 bag).
 const SLOTS = [[40, 40], [190, 28], [340, 46], [100, 150], [270, 152]];
 
 const SANTA_LINES = [
-  { santa: 'Ho ho ho! One adult… and nine emotional-support reindeer.', reply: 'ID, please, sir.' },
-  { santa: 'Of course! Here you go.', card: true, reply: 'Sir… this is a Christmas card.' },
-  { santa: 'Also: I am NOT taking off my boots. And this sack has two billion undeclared items.', reply: 'Sir, please step aside.' },
-  { santa: 'Do you know who I AM?! That\'s it. NAUGHTY LIST!', angry: true },
+  { santa: 'Ho ho ho! Me and my nine reindeer are flying today.', reply: 'ID, please.' },
+  { santa: 'Here you go.', card: true, reply: 'Sir, this is a Christmas card.' },
+  { santa: 'And I\'m not taking my boots off.', reply: 'Sir, please step aside.' },
+  { santa: 'Do you know who I am? You\'re on the naughty list!', angry: true },
 ];
 
 export async function play(root, { recipient, options }) {
   root.classList.add('tsa');
-  const hint = h('div', { class: 'hint', text: 'Bag 1 of 3 — click what should NOT be flying!' });
+  const hint = h('div', { class: 'hint' });
   const screen = h('div', { class: 'xray' });
   const monitor = h('div', { class: 'monitor' }, screen, h('div', { class: 'scanline' }));
   const quip = h('div', { class: 'quip' });
@@ -37,7 +37,7 @@ export async function play(root, { recipient, options }) {
 
   root.append(
     hint,
-    h('div', { class: 'wall-sign', text: '✈ SECURITY CHECKPOINT · LANE 1' }),
+    h('div', { class: 'wall-sign', text: 'SECURITY CHECKPOINT · LANE 1' }),
     monitor,
     h('div', { class: 'belt' }),
     suitcase,
@@ -47,7 +47,7 @@ export async function play(root, { recipient, options }) {
 
   // ── 1. Three bags ──
   for (let i = 0; i < BAGS.length; i++) {
-    hint.textContent = `Bag ${i + 1} of ${BAGS.length} — click what should NOT be flying!`;
+    hint.textContent = `Bag ${i + 1} of ${BAGS.length}: click the item that isn't allowed.`;
     quip.textContent = '';
     suitcase.classList.remove('roll');
     void suitcase.offsetWidth;
@@ -61,7 +61,7 @@ export async function play(root, { recipient, options }) {
   monitor.classList.add('away');
   suitcase.remove();
   quip.remove();
-  hint.textContent = 'Last passenger of the shift…';
+  hint.textContent = 'One more passenger.';
   await wait(700);
 
   const bubble = h('div', { class: 'bubble' });
@@ -75,7 +75,7 @@ export async function play(root, { recipient, options }) {
     if (line.card) {
       bubble.append(h('div', { class: 'id-card' },
         h('span', { class: 'photo', text: '🎅' }),
-        h('span', { text: 'NAME: S. Claus\nADDRESS: North Pole\nDOB: Yes' })));
+        h('span', { text: 'NAME: S. Claus\nADDRESS: North Pole' })));
     }
     bubble.classList.remove('pop');
     void bubble.offsetWidth;
@@ -83,7 +83,7 @@ export async function play(root, { recipient, options }) {
     sfx.pop();
     if (line.angry) { santa.classList.add('angry'); break; }
     await new Promise((resolve) => {
-      replies.replaceChildren(h('button', { class: 'btn', text: `“${line.reply}”`, onclick: resolve }));
+      replies.replaceChildren(h('button', { class: 'btn', text: line.reply, onclick: resolve }));
     });
     sfx.click();
     replies.replaceChildren();
@@ -97,10 +97,9 @@ export async function play(root, { recipient, options }) {
   bubble.remove();
   officerFace.textContent = options.facepalm ?? '🤦‍♂️';
   officer.classList.add('facepalm');
-  hint.textContent = '*deep sigh*';
   sfx.whoosh();
   await wait(2400);
-  hint.textContent = `Somebody get Officer ${recipient.name} a break…`;
+  hint.textContent = 'Time for a break.';
   await wait(2200);
 }
 
@@ -121,7 +120,7 @@ function scanBag(root, screen, bag, quip) {
           el.classList.remove('shake');
           void el.offsetWidth;
           el.classList.add('shake');
-          floatText(root, 460, 250, 'That one\'s allowed — look closer!', '#ffe9a8');
+          floatText(root, 460, 250, 'That one\'s fine. Try another.', '#ffe9a8');
           return;
         }
         solved = true;

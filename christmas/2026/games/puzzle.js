@@ -4,8 +4,8 @@ import { h, wait, rand, shuffle, stagePoint, clamp, STAGE_W, STAGE_H } from '../
 import { sfx, confetti } from '../core/fx.js';
 
 export const meta = {
-  title: '🧩 Piece It Together',
-  howTo: 'Drag each puzzle piece onto the board. Get it close and it snaps into place!',
+  title: 'Puzzle',
+  howTo: 'Drag each piece onto the board. Get it close and it snaps into place.',
 };
 
 const COLS = 4, ROWS = 3;
@@ -21,7 +21,7 @@ const HOME_Y = [170, 335, 500];
 
 export async function play(root, { recipient, options }) {
   root.classList.add('puzzle');
-  const hint = h('div', { class: 'hint', text: 'Drag the pieces onto the board 🧩' });
+  const hint = h('div', { class: 'hint', text: 'Drag the pieces onto the board.' });
   const picture = await makePicture(options, recipient);
 
   const ghost = h('canvas', { class: 'ghost', width: BOARD.w * HD, height: BOARD.h * HD,
@@ -114,7 +114,7 @@ export async function play(root, { recipient, options }) {
       place(piece);
       sfx.ding();
       const left = pieces.filter((pc) => !pc.placed).length;
-      hint.textContent = left > 1 ? `${left} pieces to go!` : left === 1 ? 'One more!' : 'Beautiful! ✨';
+      hint.textContent = left > 1 ? `${left} pieces to go!` : left === 1 ? 'One more!' : 'Done!';
       if (left === 0) {
         root.removeEventListener('pointerdown', onDown);
         removeEventListener('pointermove', onMove);
@@ -218,7 +218,7 @@ async function makePicture(options, recipient) {
   wrapText(ctx, gift.title, w / 2, 236, w - 200, 52);
   ctx.font = 'italic 24px "Segoe UI", sans-serif';
   ctx.fillStyle = colors[1] ?? '#b0408f';
-  ctx.fillText(`for ${recipient.name}, with love`, w / 2, ht - 92);
+  ctx.fillText(`For ${recipient.name}`, w / 2, ht - 92);
   return cv;
 }
 

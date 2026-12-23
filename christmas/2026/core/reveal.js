@@ -13,11 +13,11 @@ export async function reveal(root, recipient, from) {
     h('h1', { text: gift.title }),
     gift.tagline && h('div', { class: 'tagline', text: gift.tagline }),
     h('ul', {}, (gift.details ?? []).map((d) => h('li', { text: d }))),
-    h('div', { class: 'from', text: `With love, ${from} ❤️` }),
+    h('div', { class: 'from', text: `Love, ${from}` }),
   );
   const actions = h('div', { class: 'actions' },
-    h('a', { class: 'btn ghost', href: './', text: '🎄 Back to the tree', style: { textDecoration: 'none' } }),
-    h('button', { class: 'btn ghost', text: '↻ Play again', onclick: () => location.reload() }),
+    h('a', { class: 'btn ghost', href: './', text: 'Back to the tree', style: { textDecoration: 'none' } }),
+    h('button', { class: 'btn ghost', text: 'Play again', onclick: () => location.reload() }),
   );
   root.append(h('div', { class: 'rays' }), box, card, actions);
 

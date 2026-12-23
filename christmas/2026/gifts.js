@@ -20,11 +20,10 @@ export const recipients = [
     gift: {
       emoji: '🏁',
       title: 'NHRA Gatornationals Tickets',
-      tagline: 'Finals day. Nitro, noise, and 330 mph.',
+      tagline: 'Final day of the 2027 Gatornationals.',
       details: [
         'Sunday, March 14, 2027',
-        '58th annual NHRA Gatornationals',
-        'Gainesville Raceway · Gainesville, FL',
+        'Gainesville Raceway, Gainesville, FL',
       ],
       confetti: ['🏁', '🏎️', '🔥', '💨', '🐊'],
     },
@@ -44,9 +43,9 @@ export const recipients = [
     // TODO(Colby): placeholder until Meema's gift is decided.
     gift: {
       emoji: '🎭',
-      title: 'A Special Night Out',
-      tagline: 'Dress up. I\'m driving.',
-      details: ['Date: you pick!', 'Details to come'],
+      title: 'A Night Out',
+      tagline: null,
+      details: ['Details to come'],
       confetti: ['🎭', '✨', '🧩', '💜', '🌙'],
     },
   },
@@ -57,14 +56,14 @@ export const recipients = [
     game: 'embroider',
     gameOptions: {
       motif: 'dinner',            // see MOTIFS in games/embroider.js
-      lines: ['Dinner', 'is on me!'], // the words that get embroidered (keep them short)
+      lines: ['Dinner', 'Out'], // the words that get embroidered (keep them short)
     },
     // TODO(Colby): placeholder until Mom's gift is decided.
     gift: {
       emoji: '🍽️',
-      title: 'A Fancy Dinner Out',
-      tagline: 'No cooking. No dishes. Just dessert.',
-      details: ['Date: you pick!', 'Restaurant to be revealed'],
+      title: 'Dinner Out',
+      tagline: null,
+      details: ['Details to come'],
       confetti: ['🍽️', '🧵', '🥂', '🪡', '💚'],
     },
   },
@@ -76,8 +75,8 @@ export const recipients = [
     gift: {
       emoji: '💆‍♂️',
       title: 'A Massage Voucher',
-      tagline: 'You\'ve earned it. Shoes may stay ON.',
-      details: ['One full, uninterrupted hour', 'Zero unruly passengers'],
+      tagline: 'Take a day to relax.',
+      details: [],
       confetti: ['💆‍♂️', '✈️', '🧳', '😌', '💙'],
     },
   },

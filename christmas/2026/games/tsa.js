@@ -6,7 +6,7 @@ import { sfx, floatText } from '../core/fx.js';
 
 export const meta = {
   title: 'Security Checkpoint',
-  howTo: 'Three bags are coming through the X-ray. In each one, click the item that isn\'t allowed. Then check the last passenger.',
+  howTo: 'Click the item that isn\'t allowed in each bag.',
 };
 
 const BAGS = [
@@ -32,7 +32,7 @@ export async function play(root, { recipient, options }) {
   const monitor = h('div', { class: 'monitor' }, screen, h('div', { class: 'scanline' }));
   const quip = h('div', { class: 'quip' });
   const officerFace = h('div', { class: 'face', text: options.officer ?? '👮‍♂️' });
-  const officer = h('div', { class: 'officer' }, officerFace, h('div', { class: 'nameplate', text: `Officer ${recipient.name}` }));
+  const officer = h('div', { class: 'officer' }, officerFace, h('div', { class: 'nameplate', text: options.officerName ?? `Officer ${recipient.name}` }));
   const suitcase = h('div', { class: 'suitcase', text: '🧳' });
 
   root.append(

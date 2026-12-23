@@ -72,6 +72,9 @@ export const recipients = [
     name: 'Dad',
     color: '#2b6fd9',
     game: 'tsa',
+    gameOptions: {
+      officerName: 'Officer Edell', // the name badge in the game
+    },
     gift: {
       emoji: '💆‍♂️',
       title: 'A Massage Voucher',

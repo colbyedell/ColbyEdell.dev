@@ -10,7 +10,7 @@ export const meta = {
 };
 
 const BAGS = [
-  { ok: ['👕', '🧦', '📚', '🪥'], bad: '🧴', quip: 'Shampoo. Way over 3.4 ounces.' },
+  { ok: ['👕', '🧦', '📚', '🪥'], bad: '🧴', quip: 'That bottle is too big.' },
   { ok: ['👟', '🎧', '💻', '🕶️'], bad: '🔮', quip: 'A snow globe. Too much liquid.' },
   { ok: ['🎁', '🧣', '📷', '🧤'], bad: '🦌', quip: 'That is a reindeer.' },
 ];

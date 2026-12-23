@@ -9,12 +9,12 @@ export const meta = {
 };
 
 const THREADS = [
-  { name: 'Cranberry', color: '#c0263a' },
-  { name: 'Holly', color: '#1f8a5b' },
-  { name: 'Gold', color: '#d4941a' },
-  { name: 'Midnight', color: '#2a3f93' },
-  { name: 'Plum', color: '#7b3fa0' },
-  { name: 'Blush', color: '#e2618f' },
+  { name: 'Red', color: '#c0263a' },
+  { name: 'Green', color: '#1f8a5b' },
+  { name: 'Yellow', color: '#d4941a' },
+  { name: 'Blue', color: '#2a3f93' },
+  { name: 'Purple', color: '#7b3fa0' },
+  { name: 'Pink', color: '#e2618f' },
 ];
 
 // Line-art pictures, drawn in a 520×520 hoop. Each entry is a list of SVG path strings.

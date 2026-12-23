@@ -11,7 +11,7 @@ export const meta = {
 const THREADS = [
   { name: 'Red', color: '#c0263a' },
   { name: 'Green', color: '#1f8a5b' },
-  { name: 'Yellow', color: '#d4941a' },
+  { name: 'Orange', color: '#e8701a' },
   { name: 'Blue', color: '#2a3f93' },
   { name: 'Purple', color: '#7b3fa0' },
   { name: 'Pink', color: '#e2618f' },

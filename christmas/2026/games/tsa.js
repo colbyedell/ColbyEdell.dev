@@ -11,8 +11,8 @@ export const meta = {
 
 const BAGS = [
   { ok: ['👕', '🧦', '📚', '🪥'], bad: '🧴', quip: 'That bottle is too big.' },
-  { ok: ['👟', '🎧', '💻', '🕶️'], bad: '🔮', quip: 'A snow globe. Too much liquid.' },
-  { ok: ['🎁', '🧣', '📷', '🧤'], bad: '🦌', quip: 'That is a reindeer.' },
+  { ok: ['👟', '🎧', '💻', '🕶️'], bad: '🔨', quip: 'Tools go in a checked bag.' },
+  { ok: ['🎁', '🧣', '📷', '🧤'], bad: '✂️', quip: 'Scissors aren\'t allowed.' },
 ];
 
 // Where the five items sit inside the bag outline (px within the 480×270 bag).
@@ -37,7 +37,6 @@ export async function play(root, { recipient, options }) {
 
   root.append(
     hint,
-    h('div', { class: 'wall-sign', text: 'SECURITY CHECKPOINT · LANE 1' }),
     monitor,
     h('div', { class: 'belt' }),
     suitcase,
